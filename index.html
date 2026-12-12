@@ -1,0 +1,330 @@
+# <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdelrahman &amp; Nouran — Engagement Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background: #2f0510;
+      color: #f6e7be;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Envelope Screen */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #5b0c20 0%, #2a040d 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #envelope-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .tap-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      letter-spacing: 3px;
+      color: #f3dc9a;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .envelope {
+      position: relative;
+      width: 310px;
+      max-width: 88vw;
+      height: 205px;
+      cursor: pointer;
+      perspective: 1000px;
+    }
+
+    .env-base {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(150deg, #741029, #430716);
+      border-radius: 10px;
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+
+    .env-left {
+      position: absolute;
+      inset: 0;
+      background: #610d22;
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      z-index: 2;
+    }
+
+    .env-right {
+      position: absolute;
+      inset: 0;
+      background: #610d22;
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      z-index: 2;
+    }
+
+    .env-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #470717, #6d0f27);
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      z-index: 3;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 118px;
+      background: linear-gradient(180deg, #831430, #52091b);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.75s ease;
+      z-index: 4;
+    }
+
+    .envelope.open .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 104px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fae28c, #d4af37 60%, #8f650b 100%);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.7), inset 0 0 0 4px rgba(120, 82, 7, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .wax-seal span {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #360612;
+      letter-spacing: 1px;
+    }
+
+    .envelope.open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    /* Music Button */
+    #musicBtn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid #f5df9c;
+      background: linear-gradient(135deg, #e7c35a, #b6871b);
+      color: #360612;
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 900;
+      display: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Main Content */
+    #main-content {
+      display: none;
+      width: 100%;
+    }
+
+    #main-content.visible {
+      display: block;
+    }
+
+    section {
+      width: 100%;
+      min-height: 100vh;
+      padding: 55px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .page-card {
+      width: 100%;
+      max-width: 540px;
+      background: linear-gradient(180deg, rgba(92, 13, 33, 0.92), rgba(45, 5, 15, 0.97));
+      border: 1.5px solid rgba(212, 175, 55, 0.75);
+      border-radius: 20px;
+      padding: 42px 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 0 0 6px rgba(212, 175, 55, 0.1);
+    }
+
+    .tag-line {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      letter-spacing: 3.5px;
+      color: #e2bd56;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .verse {
+      font-size: 1.15rem;
+      font-style: italic;
+      line-height: 1.65;
+      color: #faeed0;
+      max-width: 430px;
+      margin: 0 auto 22px;
+    }
+
+    .gold-line {
+      width: 130px;
+      height: 1px;
+      margin: 18px auto;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    }
+
+    .names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      color: #fff3d1;
+      line-height: 1.15;
+      margin: 10px 0 18px;
+    }
+
+    .names .and {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      color: #e2bd56;
+      margin: 2px 0;
+    }
+
+    .date-box {
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 18px 10px;
+      margin-top: 12px;
+    }
+
+    .date-box .day {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      letter-spacing: 3px;
+      color: #e2bd56;
+      display: block;
+    }
+
+    .date-box .full-date {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1.5px;
+      display: block;
+      margin: 6px 0;
+    }
+
+    .date-box .time {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      color: #f6e7be;
+      display: block;
+    }
+
+    .title-gold {
+      font-family: 'Cinzel', serif;
+      font-size: 1.55rem;
+      letter-spacing: 2.5px;
+      color: #e7c35a;
+      margin-bottom: 10px;
+    }
+
+    .sub-text {
+      font-size: 1.25rem;
+      color: #f6e7be;
+      margin-bottom: 26px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      width: 100%;
+    }
+
+    .time-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 14px;
+      padding: 20px 10px;
+    }
+
+    .time-card .num {
+      font-family: 'Cinzel', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .time-card .lbl {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      color: #e2bd56;
+      margin-top: 8px;
+      display: block;
+      text-transform: uppercase;
+    }
+
+    .map-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 14px 30px;
+      border-radius: 40px;
+      background: linear-gradient(135deg, #f0cf6b, #b9891c);
+      color: #350511;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0
